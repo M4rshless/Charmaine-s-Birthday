@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To My Sister</title>
+  <link rel="icon" type="image/png" href="./img/ube.png">
+  <img src="./img/ube.jpeg" alt="ube" style="display:none">
+  <!-- Google Fonts — loaded from the web, must be online to see them -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <!--
+    Linking our CSS file.
+    href="css/styles.css" means:
+      "look inside the css/ folder, find styles.css"
+    The path is RELATIVE to this index.html file.
+  -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <!-- ── Custom cursor elements (moved by JS) ────────────── -->
+  <div id="cursor"></div>
+  <div id="glow"></div>
+
+  <!--
+    #flashlight covers the whole screen.
+    JS updates its background every frame to create the dark overlay
+    with a transparent "hole" that follows your cursor.
+  -->
+  <div id="flashlight"></div>
+
+  <!-- ── Main scene ──────────────────────────────────────── -->
+  <div id="scene">
+
+    <!-- ── CENTER BIRTHDAY MESSAGE ───────────────────────────
+      ✏️  CUSTOMIZE: Change the name and tagline below
+    ─────────────────────────────────────────────────────── -->
+    <div id="message">
+      <span class="eyebrow">Happy Birthday</span>
+      <span class="name">Ate Charmaine</span>  <!-- ✏️ Change this -->
+      <span class="rule"></span>
+      <span class="tagline">From your little brother chas</span>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════
+      PHOTOS
+      ════════════════════════════════════════════════════
+
+      Each photo is a .photo-wrap div that contains:
+        1. A .polaroid card (the white frame + image + label)
+        2. A .memory-tag (the caption that appears on hover)
+
+      HOW TO ADD YOUR OWN PHOTO:
+        Step 1 — Put your image file in the same folder as index.html
+                  (e.g. drop "beach2012.jpg" next to index.html)
+        Step 2 — Replace the <span class="placeholder-icon">📸</span>
+                  with: <img src="beach2012.jpg" alt="beach trip 2012">
+        Step 3 — Update the .photo-label, .date-stamp, and .memory-tag text
+
+      HOW TO REPOSITION A PHOTO:
+        Edit the style="top: X%; left: Y%;" on the .photo-wrap div.
+        Use top/bottom/left/right with % values to place it on screen.
+
+      HOW TO CHANGE THE TILT:
+        Edit style="transform: rotate(Xdeg)" on the .polaroid div.
+        Positive = tilts right, negative = tilts left.
+    ════════════════════════════════════════════════════ -->
+
+
+    <!-- ── Photo 1 ───────────────────────────────────────── -->
+    <div class="photo-wrap" style="top: 12%; left: 9%;">
+      <div class="polaroid" style="transform: rotate(-5deg)">
+        <div class="photo-img">
+          <img src="./img/sanfran.jpeg" alt="San Francisco photo">
+          <!-- ✏️ Swap the line above for: <img src="your-photo.jpg" alt=""> -->
+        </div>
+        <div class="photo-label">San Francisco</div>
+        <span class="date-stamp">2009</span>
+      </div>
+      <div class="memory-tag">"say cheese!"</div>
+    </div>
+
+    <!-- ── Photo 2 ───────────────────────────────────────── -->
+    <div class="photo-wrap" style="top: 58%; left: 6%;">
+      <div class="polaroid" style="transform: rotate(4deg)">
+        <div class="photo-img">
+          <img src="./img/japan.jpeg" alt="Japan photo">
+        </div>
+        <div class="photo-label">Dream come true to Japan!</div>
+        <span class="date-stamp">2020</span>
+      </div>
+      <div class="memory-tag">"The Olympics is here?"</div>
+    </div>
+
+    <!-- ── Photo 3 ───────────────────────────────────────── -->
+    <div class="photo-wrap" style="top: 8%; left: 38%;">
+      <div class="polaroid" style="transform: rotate(2deg)">
+        <div class="photo-img">
+          <img src="./img/halloween.jpeg" alt="Halloween costume photo">
+        </div>
+        <div class="photo-label">Halloween California</div>
+        <span class="date-stamp">2010</span>
+      </div>
+      <div class="memory-tag">"are we going to the runway?"</div>
+    </div>
+
+    <!-- ── Photo 4 ───────────────────────────────────────── -->
+    <div class="photo-wrap" style="top: 8%; right: 8%;">
+      <div class="polaroid" style="transform: rotate(-3deg)">
+        <div class="photo-img">
+          <img src="./img/duo.jpeg" alt="duo" style="object-position: center 20%">
+        </div>
+        <div class="photo-label">Always together in childhood</div>
+        <span class="date-stamp">2012</span>
+      </div>
+      <div class="memory-tag">"Bye Papi"</div>
+    </div>
+
+    <!-- ── Photo 5 ───────────────────────────────────────── -->
+    <div class="photo-wrap" style="top: 55%; right: 7%;">
+      <div class="polaroid" style="transform: rotate(5deg)">
+        <div class="photo-img">
+          <img src="./img/married.jpeg" alt="wedding photo">
+        </div>
+        <div class="photo-label">Already Married?</div>
+        <span class="date-stamp">2023</span>
+      </div>
+      <div class="memory-tag">"Can't believe my sister is married!"</div>
+    </div>
+
+    <!-- ── Photo 6 ───────────────────────────────────────── -->
+    <div class="photo-wrap" style="bottom: 6%; left: 27%;">
+      <div class="polaroid" style="transform: rotate(-2deg)">
+        <div class="photo-img">
+          <img src="./img/climb.jpeg" alt="climbing">
+        </div>
+        <div class="photo-label">Celebrating our 20's</div>
+        <span class="date-stamp">2025</span>
+      </div>
+      <div class="memory-tag">"That's a v2?"</div>
+    </div>
+
+    <!-- ── Photo 7 ───────────────────────────────────────── -->
+    <div class="photo-wrap" style="bottom: 5%; right: 22%;">
+      <div class="polaroid" style="transform: rotate(3deg)">
+        <div class="photo-img">
+          <img src="./img/job.jpeg" alt="work photo">
+        </div>
+        <div class="photo-label">Been there at your first job</div>
+        <span class="date-stamp">2015</span>
+      </div>
+      <div class="memory-tag">"Wow, I can get free icecream now!"</div>
+    </div>
+
+  </div><!-- end #scene -->
+
+  <!-- "Move your light" prompt -->
+  <div id="hint">move your light to explore</div>
+
+  <!--
+    Linking our JS file — placed at the BOTTOM of the body.
+
+    Why here and not in <head>?
+    Because when the browser reads this line, it runs main.js immediately.
+    If main.js were in <head>, it would run before the HTML elements
+    (like #cursor, #flashlight) exist — and document.getElementById()
+    would return null. Putting it at the bottom guarantees the HTML
+    is fully loaded first.
+
+    (The modern alternative is adding `defer` in the <head>, but
+    bottom-of-body is the classic approach and easy to understand.)
+  -->
+  <script src="./js/main.js"></script>
+
+  <!-- ── Music Player (bottom-left) ─────────────────────────── -->
+  <audio loop id="bg-audio" autoplay>
+    <source src="./music/hero.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="music-player">
+    <button id="play-btn" title="Play / Pause">
+      <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+    <div id="vol-wrap">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="11" height="11" style="opacity:.5;flex-shrink:0"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+      <input type="range" id="vol-slider" min="0" max="1" step="0.01" value="0.5">
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('bg-audio');
+    const playBtn = document.getElementById('play-btn');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const volSlider = document.getElementById('vol-slider');
+
+    audio.volume = 0.1;
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        iconPlay.style.display = 'none';
+        iconPause.style.display = '';
+      } else {
+        audio.pause();
+        iconPlay.style.display = '';
+        iconPause.style.display = 'none';
+      }
+    });
+
+    volSlider.addEventListener('input', () => {
+      audio.volume = volSlider.value;
+    });
+
+    // Auto-play on first user interaction with the page
+    document.addEventListener('click', function startAudio() {
+      audio.play().then(() => {
+        iconPlay.style.display = 'none';
+        iconPause.style.display = '';
+      }).catch(() => {});
+      document.removeEventListener('click', startAudio);
+    }, { once: true });
+  </script>
+</body>
+</html>
